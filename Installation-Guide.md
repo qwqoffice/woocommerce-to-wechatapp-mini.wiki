@@ -23,12 +23,12 @@
 6. **检查REST API**，浏览器输入网址：`https://你的网站/wp-json/w2w/v1/`，有类似于[https://wooappdemo.qwqoffice.com/wp-json/w2w/v1/](https://wooappdemo.qwqoffice.com/wp-json/w2w/v1/)即可
 7. **模板消息**。转到插件设置 - 模板消息，点击按钮 **一键导入模板** 即可
 8. **客服消息**。登录小程序后台，转到客服消息，添加客服人员，打开[https://mpkf.weixin.qq.com/](https://mpkf.weixin.qq.com/) 即可回复用户消息。也可使用第三方的客服平台
-9. **首页轮播图**。转到 插件设置 - 常规，点击灰色部分即可选择图片
-下方文本框是点击轮播图时跳转的页面链接，**支持小程序内非tabbar页面及网站URL**。
-**小程序页面路径**从根目录开始。例如：
-`/pages/product-detail/product-detail?id=1`，跳转到id为1的产品页
-`/pages/product-list/product-list?mode=all`，跳转到所有产品页
-具体页面路径和参数可在开发工具中得到，注意页面路径和页面参数之前有一个`?`
+9. **首页轮播图**。转到 插件设置 - 常规，点击灰色部分即可选择图片  
+下方文本框是点击轮播图时跳转的页面链接，**支持小程序内非tabbar页面及网站URL**。  
+**小程序页面路径**从根目录开始。例如：  
+`/pages/product-detail/product-detail?id=1`，跳转到id为1的产品页  
+`/pages/product-list/product-list?mode=all`，跳转到所有产品页  
+具体页面路径和参数可在开发工具中得到，注意页面路径和页面参数之前有一个`?`  
 **网站URL** 必须为完整的URL
 
 ### 小程序配置
