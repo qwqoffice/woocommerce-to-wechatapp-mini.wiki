@@ -9,8 +9,8 @@
 
 ### 准备
 
-首先[下载小程序及配套插件源码](https://github.com/qwqoffice/woocommerce-to-wechatapp-mini/releases)
-其中`woocommerce-to-wechatapp-mini.app.zip` 为小程序源码
+首先[下载小程序及配套插件源码](https://github.com/qwqoffice/woocommerce-to-wechatapp-mini/releases)  
+其中`woocommerce-to-wechatapp-mini.app.zip` 为小程序源码  
 `woocommerce-to-wechatapp-mini.plugin.zip` 为配套插件
 
 ### 后台插件配置
