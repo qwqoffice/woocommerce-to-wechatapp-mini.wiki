@@ -1,46 +1,40 @@
-### 使用这个小程序需要准备什么？
+阅读此安装指南前，请**确保你已具备以下条件**：
+1. 已通过微信认证的小程序帐号 （[注册小程序](https://mp.weixin.qq.com/wxopen/waregister?action=step1&token=&lang=zh_CN)，已有通过微信认证的服务号请直接在服务号后台 - 小程序 - 快速注册并认证小程序）
+2. 小程序已开通微信支付（小程序后台微信支付中显示已开通）
+3. 已完成安装向导的WordPress 4.7+网站
+4. 已安装WooCommerce 3.0+ 并完成安装向导
+5. 网站已完成 `https` 配置
+6. 网站已完成伪静态配置
+7. PHP已启用 `openssl` 模块
 
-如果需要上线，需要一个非个人主体的小程序，通过微信认证并且开通微信支付，还有一个安装好WordPress和WooCommerce的网站，域名需要配置HTTPS和备案。
-如果只用来在微信开发者工具中调试，只需要注册一个小程序，在开发工具中勾选不校验合法域名即可（个人主体小程序微信支付无法调试）。
+### 准备
 
-### 服务器要求？
+首先[下载小程序及配套插件源码](https://github.com/qwqoffice/woocommerce-to-wechatapp-mini/releases)
+其中`woocommerce-to-wechatapp-mini.app.zip` 为小程序源码
+`woocommerce-to-wechatapp-mini.plugin.zip` 为配套插件
 
-伪静态、PHP 5.4或以上（最好7.0或以上） 启用OpenSSL扩展，WordPress 4.7或以上、WooCommerce 3.2或以上。
+### 后台插件配置
 
-### 是否支持支付宝、Paypal或其他在线支付？ 
+1. 网站后台 - 插件 - 安装插件 - 上传插件 `woocommerce-to-wechatapp-mini.plugin.zip` 并激活
+2. 登录[小程序后台](https://mp.weixin.qq.com/)， 设置 - 开发设置，添加你的域名到**request合法域名、uploadFile合法域名、downloadFile合法域名和业务域名**中
+3. 同样是小程序后台设置 - 开发设置，找到 `AppID` 和 `AppSecret` 并填写到插件常规设置中
+4. 转到网站后台 - WooCommerce - 设置 - 结算/付款 - 微信支付，**填写微信支付的商户号、商户支付密钥和支付简要描述**，一般在开通微信支付的开户邮件中可以找到，如丢失请登录**小程序对应的微信支付**的[微信支付商户平台](https://pay.weixin.qq.com/)进行查询/重置
+5. 转到网站后台 - 设置 - 固定链接，选择除朴素之外任意一个保存
+6. **检查REST API**，浏览器输入网址：`https://你的网站/wp-json/w2w/v1/`，有类似于[https://wooappdemo.qwqoffice.com/wp-json/w2w/v1/](https://wooappdemo.qwqoffice.com/wp-json/w2w/v1/)即可
+7. **模板消息**。转到插件设置 - 模板消息，点击按钮 **一键导入模板** 即可
+8. **客服消息**。登录小程序后台，转到客服消息，添加客服人员，打开[https://mpkf.weixin.qq.com/](https://mpkf.weixin.qq.com/) 即可回复用户消息。也可使用第三方的客服平台
+9. **首页轮播图**。转到 插件设置 - 常规，点击灰色部分即可选择图片
+下方文本框是点击轮播图时跳转的页面链接，**支持小程序内非tabbar页面及网站URL**。
+**小程序页面路径**从根目录开始。例如：
+`/pages/product-detail/product-detail?id=1`，跳转到id为1的产品页
+`/pages/product-list/product-list?mode=all`，跳转到所有产品页
+具体页面路径和参数可在开发工具中得到，注意页面路径和页面参数之前有一个`?`
+**网站URL** 必须为完整的URL
 
-不支持。微信小程序内在线支付只支持微信支付，其它支付方式有货到付款，银行转账。
+### 小程序配置
+1. 下载微信开发者工具 [https://mp.weixin.qq.com/debug/wxadoc/dev/devtools/download.html](https://mp.weixin.qq.com/debug/wxadoc/dev/devtools/download.html)
+2. 新建小程序项目（取消勾选“建立普通快速启动模板”），并解压小程序 `woocommerce-to-wechatapp-mini.app.zip` 到新建项目的目录
+3. 返回微信开发者工具 打开编辑 `app.js` 替换 `siteURL` 为你网站的网址
 
-### 是否兼容XX主题？可以通过主题更换小程序的模板吗？
 
-只要不对WooCommerce功能修改的主题都兼容，网站的主题只决定网站前端的布局样式，小程序端的布局样式由小程序的wxml和wss决定，和网站主题没有任何联系。
-
-### 如何添加产品、设置配送区域？如何添加首页轮播图及跳转链接？ 
-
-有关添加产品、优惠券、设置配送区域，这些功能属于WooCommerce，如果你还没有使用过WooCommerce，建议先去尝试使用一下，并配合文档实践，当然我也会为一些WooCommerce基础的功能编写使用方法。 
-我的教程：[https://www.qwqoffice.com/article.php?mod=view&tid=31 ]https://www.qwqoffice.com/article.php?mod=view&tid=31 
-官方英文文档：[https://docs.woocommerce.com/ ]https://docs.woocommerce.com/ 
-国内爱好者汉化版本：[http://woocommerce.chongyuan.cc/]http://woocommerce.chongyuan.cc/
-
-有关首页轮播图的设置，这些是本程序提供的功能，使用教程请看链接[https://www.qwqoffice.com/article.php?mod=view&tid=31]https://www.qwqoffice.com/article.php?mod=view&tid=31
-
-### 配置教程中插件安装后，`/wp-json/w2w/v1/` 无法正常访问
-
-请确保在后台插件设置中填写了AppID和AppSecret、配置好伪静态、并且没有安装具有`禁用REST API`功能的插件，如`WPJAM BASIC`。
-
-### 提示“加载失败”如何解决？
-
-请确认使用`https`，并且把网址添加到`request合法域名`、`downloadFile合法域名`、`uploadFile合法域名`和`业务合法域名`。
-
-### 支付的时候提示“支付暂时出现问题，请稍候再试”怎么解决？
-
-首先确保你已在网站后台WooCommerce - 设置 - 结算 - 微信支付中填写了小程序对应的微信支付的商户号、商户密钥和支付简要说明，请再三检查是否填写正确，这个可以解决99%的问题。
-如果还是出错，查看Console（控制台）输出，找到支付参数这一行展开，会告诉你具体的问题所在。
-
-### 后台语言已设置为中文，但是小程序中部分操作还是会有英文的提示出现
-
-请检查是否有使用类似`WPJAM BASIC`的可以禁用前台语言包加载的插件，如果有请关闭这个功能或禁用这个插件（WPJAM BASIC在优化设置 - 清理优化 - 前台不加载语言包 去掉勾保存即可 ）
-
-### 分类页右侧空白，没有内容
-
-分类页右侧是二级分类，而不是产品。如果不喜欢现有布局，可以在小程序`/pages/category/category.js`，初始数据`data`中的`style`，将`mi`改为`default`即可换成另外一种布局
+**开始体验！**
